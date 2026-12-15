@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quiz host</title>
+    <link rel="stylesheet" href="/shared/style.css" />
+  </head>
+  <body class="host">
+    <div id="offline" class="offline" hidden>Connection to the quiz server lost, reconnecting…</div>
+    <main id="app"><p class="muted center">Loading…</p></main>
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="/host.js"></script>
+  </body>
+</html>

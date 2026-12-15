@@ -1,0 +1,41 @@
+# Example quiz. Copy this folder into the quizzes folder and change it to your own.
+# Full reference: docs/quiz-instruction.md in the home-unit-x repo.
+
+title: Example Quiz
+description: Shows every question type
+
+questions:
+  # Short form: a question with a single answer field needs no "parts"
+  - title: Geography
+    text: What is the capital of Sweden?
+    type: choice
+    options: [Oslo, Stockholm, Helsinki, Copenhagen]
+    answer: Stockholm
+
+  - title: Flags
+    text: Which country's flag is this?
+    image: images/flag.png
+    type: text
+    answer: [Denmark, Danmark] # any of these is corrected automatically (case doesn't matter)
+    points: 2
+
+  # Long form: one question with several parts, each with its own type
+  - title: Night sky
+    image: images/stars.jpg
+    parts:
+      - text: How many stars are in the picture?
+        type: choice
+        options: [6, 7, 8]
+        answer: 7
+      - text: Name a constellation you can see from Sweden in winter
+        type: text # no answer given: the host corrects it with Pass/Fail
+
+  - title: Music
+    parts:
+      - text: Which band sang "Dancing Queen"?
+        type: text
+        answer: ABBA
+      - text: Which year did they win Eurovision?
+        type: choice
+        options: [1972, 1974, 1976]
+        answer: 1974

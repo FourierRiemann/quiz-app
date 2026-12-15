@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f1ea" />
+    <title>Quiz</title>
+    <link rel="stylesheet" href="/shared/style.css" />
+  </head>
+  <body class="player">
+    <div id="offline" class="offline" hidden>Connection lost, reconnecting…</div>
+    <main id="app"><p class="muted center">Loading…</p></main>
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="/player.js"></script>
+  </body>
+</html>
