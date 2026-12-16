@@ -1,0 +1,194 @@
+# Nyårs Quiz. On the server: git pull in ~/quiz-app, then Refresh list on the host page.
+# "hostNote" is only shown on the host page; players only see "text" and an answer field.
+# Accepted answers ignore case, punctuation and extra spaces. Anything else lands in "check" for Pass/Fail.
+
+title: Nyårs Quiz
+description: 5 delar musik, med bonusfrågor
+theme: new-year
+
+questions:
+  # ---------- DEL 1: Uppvärmning ----------
+  - title: "Del 1: Uppvärmning – Låt 1"
+    parts:
+      - { text: Artist, answer: Terra }
+      - { text: Låt, answer: [Underbara saker kommer hända oss, Underbara saker kommer att hända oss] }
+
+  - title: "Del 1: Uppvärmning – Låt 2"
+    parts:
+      - { text: Artist, answer: [Bob Dylan, Dylan] }
+      - { text: Låt, answer: Like a Rolling Stone }
+
+  - title: "Del 1: Uppvärmning – Låt 3"
+    parts:
+      - { text: Artist, answer: Dire Straits }
+      - { text: Låt, answer: Sultans of Swing }
+
+  - title: "Del 1: Uppvärmning – Låt 4"
+    parts:
+      - { text: Artist, answer: [Frank Sinatra, Sinatra] }
+      - { text: Låt, answer: That’s Life }
+
+  - title: "Del 1: Uppvärmning – Låt 5"
+    parts:
+      - { text: Artist, answer: Fleetwood Mac }
+      - { text: Låt, answer: Dreams }
+
+  # ---------- DEL 2: Tema ----------
+  - title: "Del 2: Tema – Låt 1"
+    parts:
+      - { text: Artist, answer: George Michael }
+      - { text: Låt, answer: [Freedom, Freedom 90] }
+      - text: Bonus
+        hostNote: Vilken jullåt är artisten även känd för?
+        answer: Last Christmas
+
+  - title: "Del 2: Tema – Låt 2"
+    parts:
+      - { text: Artist, answer: Queen }
+      - { text: Låt, answer: Don’t Stop Me Now }
+      - text: Bonus
+        hostNote: Vad är sångarens riktiga namn?
+        answer: Farrokh Bulsara
+        points: 2
+
+  - title: "Del 2: Tema – Låt 3"
+    parts:
+      - { text: Artist, answer: Frank Ocean }
+      - { text: Låt, answer: Bad Religion }
+      - text: Bonus
+        hostNote: När släppte artisten sitt senaste album?
+        answer: 2016
+
+  - title: "Del 2: Tema – Låt 4"
+    parts:
+      - { text: Artist, answer: Pet Shop Boys }
+      - { text: Låt, answer: Always on My Mind }
+      - text: Bonus
+        hostNote: Artisten har gjort en cover på låten Go West. Vem är originalartisten?
+        answer: Village People
+
+  - title: "Del 2: Tema – Låt 5"
+    parts:
+      - { text: Artist, answer: MIKA }
+      - { text: Låt, answer: Grace Kelly }
+      - text: Bonus
+        hostNote: Låten var en riktig radioplåga. Vilket år var det?
+        answer: 2007
+
+  - title: "Del 2: Tema"
+    text: Vad är temat?
+    type: text
+    answer: Gay boys
+    points: 3
+
+  # ---------- DEL 3: Z-lennial Classics ----------
+  - title: "Del 3: Z-lennial Classics – Låt 1"
+    parts:
+      - { text: Artist, answer: Avicii }
+      - { text: Låt, answer: Levels }
+
+  - title: "Del 3: Z-lennial Classics – Låt 2"
+    parts:
+      - { text: Artist, answer: [Veronica Maggio, Maggio] }
+      - { text: Låt, answer: Välkommen in }
+
+  - title: "Del 3: Z-lennial Classics – Låt 3"
+    parts:
+      - { text: Artist, answer: Tjuvjakt }
+      - { text: Låt, answer: Tandtråd }
+
+  - title: "Del 3: Z-lennial Classics – Låt 4"
+    parts:
+      - { text: Artist, answer: Robyn }
+      - { text: Låt, answer: Dancing On My Own }
+
+  - title: "Del 3: Z-lennial Classics – Låt 5"
+    parts:
+      - { text: Artist, answer: Nicki Minaj }
+      - { text: Låt, answer: Super Bass }
+
+  # Three artist fields without an automatic answer, so the same name typed three times can't score 3 points
+  - title: "Del 3: Z-lennial Classics – Låt 6"
+    parts:
+      - text: Artist 1
+        hostNote: Snoop Dogg, Wiz Khalifa och Bruno Mars, valfri ordning (1p per artist)
+      - { text: Artist 2 }
+      - { text: Artist 3 }
+      - { text: Låt, answer: [Young Wild and Free, Young Wild & Free] }
+
+  - title: "Del 3: Z-lennial Classics – Låt 7"
+    parts:
+      - { text: Artist, answer: [Macklemore, Macklemore & Ryan Lewis] }
+      - { text: Låt, answer: Thrift Shop }
+
+  # One field, so the 3 points only go to teams with both years right
+  - title: "Del 3: Z-lennial Classics – Årtal"
+    text: Alla låtar släpptes under 4 års tid. Vilka årtal?
+    parts:
+      - text: Från – till (t.ex. 1990–1993)
+        hostNote: 2010–2013. 3p bara om båda årtalen är rätt
+        answer: [2010-2013, 2010 till 2013, 2010 och 2013]
+        points: 3
+
+  # ---------- DEL 4: Melodifestivalen – Vinnare ----------
+  - title: "Del 4: Melodifestivalen – Låt 1"
+    parts:
+      - { text: Artist, answer: Loreen }
+      - { text: Låt, answer: Euphoria }
+
+  - title: "Del 4: Melodifestivalen – Låt 2"
+    parts:
+      - { text: Artist, answer: [Charlotte Nilsson, Charlotte Perrelli, Charlotte] }
+      - { text: Låt, answer: Tusen och en natt }
+
+  - title: "Del 4: Melodifestivalen – Låt 3"
+    parts:
+      - { text: Artist, answer: [The Ark, Ark] }
+      - { text: Låt, answer: [The Worrying Kind, Worrying Kind] }
+
+  - title: "Del 4: Melodifestivalen – Låt 4"
+    parts:
+      - { text: Artist, answer: [Roger Pontare, Pontare] }
+      - { text: Låt, answer: När vindarna viskar mitt namn }
+      - text: Bonus
+        hostNote: Var är artisten född?
+        answer: Lycksele
+
+  - title: "Del 4: Melodifestivalen – Låt 5"
+    parts:
+      - { text: Artist, answer: Carola }
+      - { text: Låt, answer: Främling }
+      - text: Bonus 1
+        hostNote: Artisten vann iklädd en overall. Vilken färg hade den?
+        answer: [Gul, Gult]
+      - text: "Bonus 2: Vilket djur?"
+        hostNote: >-
+          Artisten var gift med en man vid namn Runar, som är dömd tre gånger för skatte- och bokföringsbrott.
+          Utöver det är han känd för en kontrovers som involverar ett djur. Vad var det för djur?
+        answer: [Katt, En katt, Katten]
+      - text: "Bonus 2: Vad gjorde han?"
+        hostNote: Vad hade han gjort med djuret?
+        answer: [Han sköt det, Han sköt den, Sköt den, Sköt det, Sköt katten, Han sköt katten]
+
+  # ---------- DEL 5: 27 Club ----------
+  - title: "Del 5: 27 Club – Låt 1"
+    parts:
+      - { text: Artist, answer: [Janis Joplin, Joplin] }
+      - { text: Låt, answer: Me and Bobby McGee }
+
+  - title: "Del 5: 27 Club – Låt 2"
+    parts:
+      - { text: Artist, answer: [The Doors, Doors] }
+      - { text: Låt, answer: [Break on Through, Break on Through (To the Other Side)] }
+
+  - title: "Del 5: 27 Club – Låt 3"
+    parts:
+      - { text: Artist, answer: [Jimi Hendrix, Hendrix, The Jimi Hendrix Experience] }
+      - { text: Låt, answer: [Voodoo Child, Voodoo Child (Slight Return), Voodoo Chile] }
+
+  # Joplin and Hendrix died in 1970, Morrison in 1971, so both years count
+  - title: "Del 5: 27 Club – Bonus"
+    text: Bonus
+    hostNote: Alla dessa artister dog vid 27 års ålder. Vilket år?
+    type: text
+    answer: [1970, 1971]

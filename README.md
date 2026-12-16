@@ -4,7 +4,7 @@ A live team quiz: teams join from their phones, the host controls the questions,
 
 - **Player app** on port 8083: the only part meant to be exposed to the internet.
 - **Host app** on port 8084: keep it on your private network.
-- Quizzes are folders with a `quiz.yaml` and images. See [examples/example-quiz](examples/example-quiz/quiz.yaml).
+- Quizzes are folders with a `quiz.yaml` and images in [quizzes/](quizzes). See [examples/example-quiz](examples/example-quiz/quiz.yaml) for every question type. This repo is public, so committed answers are readable on GitHub.
 
 The full guide (setup on home-unit-x, Tailscale Funnel, quiz format, game rules) is `docs/quiz-instruction.md` in the home-unit-x repo.
 
@@ -12,7 +12,7 @@ The full guide (setup on home-unit-x, Tailscale Funnel, quiz format, game rules)
 
 ```bash
 npm install
-npm run dev    # players http://localhost:8083, host http://localhost:8084, quizzes from examples/
+npm run dev    # players http://localhost:8083, host http://localhost:8084, quizzes from quizzes/
 npm test
 ```
 

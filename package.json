@@ -10,7 +10,7 @@
   },
   "scripts": {
     "start": "node src/server.js",
-    "dev": "QUIZ_DIR=examples DATA_DIR=.data PUBLIC_URL=http://localhost:8083 node --watch src/server.js",
+    "dev": "QUIZ_DIR=quizzes DATA_DIR=.data PUBLIC_URL=http://localhost:8083 node --watch src/server.js",
     "test": "node --test"
   },
   "dependencies": {
