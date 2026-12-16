@@ -451,3 +451,20 @@ tr.pending {
 .part-heading {
   margin: 18px 0 8px;
 }
+
+.host-note {
+  background: var(--warn-bg);
+  border-left: 4px solid var(--warn);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 6px 0 10px;
+}
+
+.host-note-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--warn);
+}

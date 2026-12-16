@@ -23,6 +23,7 @@ npm test
 | `src/server.js` | Two HTTP + Socket.IO servers (player and host), image route, CSV export |
 | `src/game.js` | Game state machine, teams, answers, scoring, persistence and archiving |
 | `src/quizzes.js` | Reading and validating quiz files |
+| `public/shared/themes/` | Optional quiz themes (`theme: new-year` in `quiz.yaml`) |
 | `src/images.js` | Resizes images for phones and strips EXIF |
 | `public/player`, `public/host` | Plain HTML/JS front ends, no build step |
 | `test/` | `node:test` unit tests and an end-to-end socket test |

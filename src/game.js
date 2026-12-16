@@ -330,6 +330,7 @@ export class Game {
       parts: q.parts.map((p) => ({
         id: p.id,
         text: p.text,
+        hostNote: p.hostNote,
         type: p.type,
         points: p.points,
         correct: p.type === 'choice' ? (p.answer === null ? '' : p.options[p.answer]) : p.answer.join(' / '),
@@ -400,8 +401,9 @@ export class Game {
         points: p.points,
         options: p.options,
         image: p.image ? this.imageUrl(question.index, pi) : null,
-        ...(withAnswers ? { answer: p.answer } : {}),
+        ...(withAnswers ? { answer: p.answer, hostNote: p.hostNote } : {}),
       })),
+      ...(withAnswers ? { hostNote: question.hostNote } : {}),
     };
   }
 
@@ -411,6 +413,7 @@ export class Game {
     const view = {
       phase,
       quizTitle: quiz?.title || null,
+      theme: quiz?.theme || null,
       team: team && { name: team.name, status: team.status },
       canJoin: !team && ['lobby', 'running'].includes(phase),
     };
@@ -446,6 +449,7 @@ export class Game {
       phase,
       quizzes,
       shared: this.state.shared,
+      theme: quiz?.theme || null,
       quiz: quiz && {
         id: quiz.id,
         title: quiz.title,

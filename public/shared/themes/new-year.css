@@ -1,0 +1,208 @@
+/* New Year's Eve: midnight blue, champagne gold and fireworks. Enabled with `theme: new-year` in quiz.yaml. */
+
+:root[data-theme='new-year'] {
+  --bg: #0a0f24;
+  --card: rgba(20, 27, 58, 0.9);
+  --text: #f6f1e3;
+  --muted: #a7aecb;
+  --accent: #e2b94b;
+  --accent-text: #1c1506;
+  --good: #5ee28f;
+  --good-bg: rgba(94, 226, 143, 0.16);
+  --bad: #ff8a8a;
+  --bad-bg: rgba(255, 138, 138, 0.16);
+  --warn: #f7d26a;
+  --warn-bg: rgba(247, 210, 106, 0.14);
+  --border: rgba(226, 185, 75, 0.28);
+  --gold-gradient: linear-gradient(100deg, #f9e3a3 0%, #e2b94b 45%, #fff4d2 55%, #c9962c 100%);
+  color-scheme: dark;
+}
+
+[data-theme='new-year'] body {
+  background:
+    radial-gradient(1px 1px at 12% 18%, #fff8 50%, transparent 51%),
+    radial-gradient(1px 1px at 72% 9%, #fff9 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 38% 32%, #ffe9a8aa 50%, transparent 51%),
+    radial-gradient(1px 1px at 86% 41%, #fff7 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 22% 64%, #fff6 50%, transparent 51%),
+    radial-gradient(1px 1px at 58% 78%, #ffe9a899 50%, transparent 51%),
+    radial-gradient(1px 1px at 93% 86%, #fff8 50%, transparent 51%),
+    radial-gradient(ellipse at 50% -10%, #23306b 0%, transparent 60%),
+    radial-gradient(ellipse at 100% 110%, #3a1d52 0%, transparent 55%),
+    var(--bg);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* Fireworks: three bursts behind the content that bloom and fade in turn */
+[data-theme='new-year'] body::before,
+[data-theme='new-year'] body::after,
+[data-theme='new-year'] main::before {
+  content: '';
+  position: fixed;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  background:
+    radial-gradient(circle, transparent 18%, var(--spark) 19%, transparent 21%),
+    repeating-conic-gradient(from 0deg, var(--spark) 0deg 2deg, transparent 2deg 15deg);
+  -webkit-mask: radial-gradient(circle, #000 0 30%, transparent 70%);
+  mask: radial-gradient(circle, #000 0 30%, transparent 70%);
+  animation: ny-burst 7.5s ease-out infinite;
+}
+
+[data-theme='new-year'] body::before {
+  --spark: #f7d26a;
+  top: 6%;
+  left: 4%;
+}
+
+[data-theme='new-year'] body::after {
+  --spark: #ff8fc8;
+  top: 14%;
+  right: 3%;
+  animation-delay: 2.5s;
+}
+
+[data-theme='new-year'] main::before {
+  --spark: #8fd3ff;
+  bottom: 8%;
+  left: 55%;
+  animation-delay: 5s;
+}
+
+@keyframes ny-burst {
+  0% {
+    transform: scale(0.15) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.85;
+  }
+  30%,
+  100% {
+    transform: scale(1) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='new-year'] body::before,
+  [data-theme='new-year'] body::after,
+  [data-theme='new-year'] main::before {
+    animation: none;
+  }
+}
+
+[data-theme='new-year'] .card {
+  backdrop-filter: blur(6px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='new-year'] h1 {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme='new-year'] .big-emoji {
+  filter: drop-shadow(0 0 12px rgba(247, 210, 106, 0.55));
+}
+
+[data-theme='new-year'] button,
+[data-theme='new-year'] .button {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+}
+
+[data-theme='new-year'] button.primary,
+[data-theme='new-year'] .button.primary {
+  background: var(--gold-gradient);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  box-shadow: 0 0 18px rgba(226, 185, 75, 0.35);
+}
+
+[data-theme='new-year'] button.danger {
+  color: var(--bad);
+}
+
+[data-theme='new-year'] input[type='text'],
+[data-theme='new-year'] textarea,
+[data-theme='new-year'] select {
+  background: rgba(8, 12, 30, 0.75);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+[data-theme='new-year'] input[type='text']:focus,
+[data-theme='new-year'] textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+[data-theme='new-year'] .options button.selected {
+  border-color: var(--accent);
+  background: rgba(226, 185, 75, 0.2);
+  box-shadow: 0 0 14px rgba(226, 185, 75, 0.3);
+}
+
+[data-theme='new-year'] .options button.correct {
+  border-color: var(--good);
+  background: var(--good-bg);
+}
+
+[data-theme='new-year'] .options button:disabled {
+  opacity: 0.75;
+}
+
+[data-theme='new-year'] table {
+  background: transparent;
+}
+
+[data-theme='new-year'] .table-wrap {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+[data-theme='new-year'] tr.me {
+  background: rgba(226, 185, 75, 0.2);
+}
+
+[data-theme='new-year'] td.total {
+  color: var(--accent);
+}
+
+[data-theme='new-year'] .tabs button.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+[data-theme='new-year'] .verdict-buttons button.on.pass,
+[data-theme='new-year'] .verdict-buttons button.on.fail {
+  color: #0a0f24;
+}
+
+[data-theme='new-year'] .toast {
+  background: var(--text);
+  color: var(--bg);
+}
+
+[data-theme='new-year'] .offline {
+  background: #3b2f0b;
+}
+
+[data-theme='new-year'] .dot {
+  background: #4b5274;
+}
+
+[data-theme='new-year'] .dot.on {
+  background: var(--good);
+  box-shadow: 0 0 6px var(--good);
+}

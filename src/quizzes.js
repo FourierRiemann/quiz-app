@@ -1,8 +1,10 @@
+import { existsSync, readdirSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import YAML from 'yaml';
 
 export const QUIZ_FILES = ['quiz.yaml', 'quiz.yml', 'quiz.json'];
+export const THEMES_DIR = path.resolve(import.meta.dirname, '../public/shared/themes');
 export const IMAGE_EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif']);
 const TYPES = new Set(['choice', 'text']);
 
@@ -16,8 +18,36 @@ export class QuizError extends Error {
 const isPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const asText = (v) => (v === undefined || v === null ? '' : String(v).trim());
 
+/** Case, punctuation and spacing are ignored, so "Don’t stop!" matches "dont stop" and "2010–2013" matches "2010 - 2013". */
 export function normalizeAnswerText(value) {
-  return asText(value).toLocaleLowerCase('sv').replace(/\s+/g, ' ');
+  return asText(value)
+    .normalize('NFKC')
+    .toLocaleLowerCase('sv')
+    .replace(/['’`´]/g, '')
+    .replace(/[\p{P}\p{S}]+/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function availableThemes() {
+  try {
+    return readdirSync(THEMES_DIR)
+      .filter((f) => f.endsWith('.css'))
+      .map((f) => f.slice(0, -4))
+      .sort();
+  } catch {
+    return [];
+  }
+}
+
+function normalizeTheme(value, problems) {
+  const theme = asText(value);
+  if (!theme) return null;
+  if (!/^[a-z0-9-]+$/.test(theme) || !existsSync(path.join(THEMES_DIR, `${theme}.css`))) {
+    problems.push(`theme "${theme}" does not exist, available: ${availableThemes().join(', ') || 'none'}`);
+    return null;
+  }
+  return theme;
 }
 
 /** Quiz folder names are used as ids, so they must be plain folder names. */
@@ -56,6 +86,7 @@ function normalizePart(raw, qi, pi, where, problems) {
   const part = {
     id: `${qi}.${pi}`,
     text: asText(raw.text),
+    hostNote: asText(raw.hostNote),
     image: normalizeImage(raw.image, where, problems),
     type,
     points: Number.isFinite(points) ? points : 1,
@@ -112,16 +143,20 @@ export function normalizeQuiz(raw, id) {
       index: qi,
       title: asText(q.title) || `Question ${qi + 1}`,
       text: asText(q.text),
+      // In the short form the note belongs to the single part instead
+      hostNote: hasParts ? asText(q.hostNote) : '',
       image: normalizeImage(q.image, where, problems),
       parts,
     };
   });
 
+  const theme = normalizeTheme(raw.theme, problems);
   if (problems.length) throw new QuizError(problems);
   return {
     id,
     title: asText(raw.title) || id,
     description: asText(raw.description),
+    theme,
     questions: normalized,
   };
 }

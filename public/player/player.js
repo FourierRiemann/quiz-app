@@ -1,4 +1,4 @@
-import { h, mount, request, resultsTable, toast, watchConnection } from '/shared/ui.js';
+import { applyTheme, h, mount, request, resultsTable, toast, watchConnection } from '/shared/ui.js';
 
 const TOKEN_KEY = 'quiz-team-token';
 const SAVE_DELAY_MS = 400;
@@ -19,6 +19,7 @@ socket.on('state', (next) => {
   // No team means the host removed us or a new quiz started: forget the old team
   if (!next.team) localStorage.removeItem(TOKEN_KEY);
   state = next;
+  applyTheme(next.theme);
   const key = [next.phase, next.quizTitle, next.team?.name, next.team?.status, next.question?.index, Boolean(next.results)].join('|');
   if (key !== screenKey) {
     flushAllText();

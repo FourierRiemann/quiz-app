@@ -15,7 +15,7 @@ const quiz = normalizeQuiz(
         title: 'Two',
         parts: [
           { text: 'Band?', type: 'text', answer: ['ABBA', 'Abba!'] },
-          { text: 'Opinion', type: 'text' },
+          { text: 'Opinion', type: 'text', hostNote: 'Read this out loud' },
         ],
       },
     ],
@@ -71,12 +71,16 @@ describe('Game', () => {
     assert.equal(game.state.answers[team.id]['0.0'].value, 1);
   });
 
-  it('never sends correct answers to players', () => {
+  it('never sends correct answers or host notes to players', () => {
     const team = game.register('T');
     game.start();
     const view = game.playerView(team.id);
     assert.equal('answer' in view.question.parts[0], false);
     assert.equal(game.hostView().question.parts[0].answer, 1);
+
+    game.next();
+    assert.doesNotMatch(JSON.stringify(game.playerView(team.id)), /Read this out loud|ABBA/);
+    assert.equal(game.hostView().question.parts[1].hostNote, 'Read this out loud');
   });
 
   it('scores choices and matching text automatically, and leaves the rest for the host', () => {

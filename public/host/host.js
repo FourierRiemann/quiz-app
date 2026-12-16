@@ -1,4 +1,4 @@
-import { h, mount, request, resultsTable, toast, watchConnection } from '/shared/ui.js';
+import { applyTheme, h, mount, request, resultsTable, toast, watchConnection } from '/shared/ui.js';
 
 const app = document.getElementById('app');
 const socket = io();
@@ -20,6 +20,7 @@ fetch('/info')
 socket.on('state', (next) => {
   const phaseChanged = next.phase !== state?.phase;
   state = next;
+  applyTheme(next.theme);
   if (phaseChanged) tab = state.phase === 'finished' ? 'scores' : 'questions';
   scheduleRender();
 });
@@ -261,6 +262,10 @@ function questionsTab() {
   );
 }
 
+function hostNote(text) {
+  return text && h('p', { class: 'host-note', title: 'Only you see this' }, h('span', { class: 'host-note-label' }, 'Only for you'), text);
+}
+
 function questionCard(question) {
   const multipart = question.parts.length > 1;
   return h(
@@ -269,6 +274,7 @@ function questionCard(question) {
     h('div', { class: 'question-meta' }, `Question ${question.index + 1} of ${question.total}`),
     h('h2', null, question.title),
     question.text && h('p', null, question.text),
+    hostNote(question.hostNote),
     question.image && h('img', { class: 'question-image', src: question.image, alt: '' }),
     question.parts.map((part, i) =>
       h(
@@ -281,6 +287,7 @@ function questionCard(question) {
           part.text,
           h('span', { class: 'badge' }, `${part.points} p`),
         ),
+        hostNote(part.hostNote),
         part.image && h('img', { class: 'part-image', src: part.image, alt: '' }),
         part.type === 'choice'
           ? h(
@@ -334,6 +341,7 @@ function correctionTab() {
             { class: 'part-heading' },
             h('strong', null, part.text || 'Answer'),
             ' ',
+            part.hostNote && h('span', { class: 'muted' }, `${part.hostNote} `),
             part.correct && h('span', { class: 'answer-key' }, `→ ${part.correct}`),
             h('span', { class: 'badge' }, `${part.points} p`),
           ),

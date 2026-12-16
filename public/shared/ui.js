@@ -21,6 +21,19 @@ export function mount(root, ...nodes) {
   root.replaceChildren(...nodes.flat().filter(Boolean));
 }
 
+/** Loads /shared/themes/<theme>.css and sets data-theme on <html>; null goes back to the default look. */
+export function applyTheme(theme) {
+  const root = document.documentElement;
+  if ((root.dataset.theme || null) === (theme || null)) return;
+  document.getElementById('theme-css')?.remove();
+  if (theme) {
+    document.head.append(h('link', { id: 'theme-css', rel: 'stylesheet', href: `/shared/themes/${encodeURIComponent(theme)}.css` }));
+    root.dataset.theme = theme;
+  } else {
+    delete root.dataset.theme;
+  }
+}
+
 export function watchConnection(socket) {
   const banner = document.getElementById('offline');
   let timer;
